@@ -19,6 +19,10 @@ public class ServerLogSearcher implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			LiveCommand.register(dispatcher);
+		});
+
+		LOGGER.info("Loaded Server Log Searcher");
 	}
 }
